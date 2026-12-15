@@ -56,7 +56,10 @@ tests/test_<feature>.py
 
 ## Security
 
-- Every new model gets lines in `security/ir.model.access.csv` (at least one group).
+- Access is granted per user through the module's groups in `security/{{name}}_security.xml`: `{{name}}.group_user`
+  and `{{name}}.group_manager` (which implies User). Every access rule, record rule and menu names one of them, never
+  `base.group_user`, so that an internal user without the group does not see the app.
+- Every new model gets lines in `security/ir.model.access.csv` (at least one of the module's groups).
 - Data owned by a user also gets record rules.
 - Never use `sudo()` to get around access rights. When it is truly needed, keep it minimal and write a comment
   saying why.

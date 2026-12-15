@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Access is granted per user: internal users do not reach the app by default. Bind every access rule, record
+         rule and menu to these groups, never to base.group_user. -->
+    <record id="res_groups_privilege_{{name}}" model="res.groups.privilege">
+        <field name="name">{{title}}</field>
+        <field name="sequence">50</field>
+        <field name="category_id" ref="base.module_category_uncategorized"/>
+    </record>
+
+    <record id="group_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_{{name}}"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_{{name}}"/>
+        <field name="implied_ids" eval="[(4, ref('group_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Settings administrators keep the app. -->
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_manager'))]"/>
+    </record>
+</odoo>
