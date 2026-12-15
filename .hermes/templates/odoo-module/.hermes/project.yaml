@@ -19,3 +19,8 @@ quality_gate: {build: true, tests: true, full_suite: true, lint: true, typecheck
 # Access rules, groups and record rules, and web routes raise a change's risk to HIGH.
 verification:
   sensitive_paths: ["security/*", "controllers/*"]
+# pen.dev for UI designs: the key itself lives in the Secrets Broker (project-secrets/<slug>/local/PEN_CLI_KEY).
+secrets:
+  - name: PEN_CLI_KEY
+    environment: local
+    delivery: file

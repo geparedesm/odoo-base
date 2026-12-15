@@ -7,6 +7,7 @@
     "license": "LGPL-3",
     "depends": ["base"],
     "data": [
+        "security/{{name}}_security.xml",
         "security/ir.model.access.csv",
     ],
     "installable": True,
