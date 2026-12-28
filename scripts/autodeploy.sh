@@ -71,12 +71,15 @@ modules=$(IFS=,; echo "${changed[*]}")
 image=$(docker compose config --format json | python3 -c 'import json,sys
 d = json.load(sys.stdin); print(d["services"]["odoo"].get("image") or d["name"] + "-odoo")')
 old_image=$(docker image inspect -f '{{.Id}}' "$image" 2>/dev/null || true)
+# Keep a tag on the running image: once the build retags "$image", an untagged old image can be pruned and the
+# rollback below would have nothing to start (the first T-9 deploy left Odoo stopped this way).
+[ -n "$old_image" ] && docker image tag "$old_image" "$image:pre-deploy"
 
 rollback() {
     log "deploy of $modules failed: restoring the previous add-ons and image"
     local i
     for i in "${!changed[@]}"; do git -C "custom-addons/${changed[$i]}" reset -q --hard "${previous[$i]}"; done
-    [ -n "$old_image" ] && docker image tag "$old_image" "$image"
+    [ -n "$old_image" ] && docker image tag "$image:pre-deploy" "$image"
     docker compose up -d --no-build odoo
     exit 1
 }
