@@ -60,6 +60,8 @@ services:
       APP_WORKERS: ${APP_WORKERS:-2}
       APP_MEMORY_SOFT: ${APP_MEMORY_SOFT:-536870912}
       APP_MEMORY_HARD: ${APP_MEMORY_HARD:-671088640}
+      # PerkPass Wallet notifications: off (default), test (internal test cards only) or live.
+      PERK_PASS_WALLET_NOTIFICATIONS_MODE: ${PERK_PASS_WALLET_NOTIFICATIONS_MODE:-off}
     secrets:
       - odoo_db_password
       - odoo_master_password
